@@ -60,7 +60,7 @@ export function SimplePieChart({ data, nameKey, dataKey }: { data: any[], nameKe
                     paddingAngle={5}
                     dataKey={dataKey}
                     nameKey={nameKey}
-                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                    label={({ name, percent }) => `${name} ${((percent || 0) * 100).toFixed(0)}%`}
                     labelLine={false}
                 >
                     {validData.map((entry, index) => (
