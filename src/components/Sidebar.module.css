@@ -10,6 +10,7 @@
     top: 0;
     border-right: 1px solid var(--sidebar-bg);
     z-index: 50;
+    transition: transform 0.3s ease;
 }
 
 .logoContainer {
@@ -104,4 +105,67 @@
 
 .footer p {
     margin-bottom: 0.25rem;
+}
+
+/* Mobile Responsiveness */
+.mobileHeader {
+    display: none;
+}
+
+.backdrop {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .mobileHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 1.5rem;
+        background-color: var(--sidebar-bg);
+        color: white;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        z-index: 40;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+    }
+
+    .menuButton {
+        background: transparent;
+        border: none;
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem;
+        margin-right: -0.5rem;
+    }
+
+    .backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 45;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    .backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+    }
 }

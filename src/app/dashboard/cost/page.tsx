@@ -58,7 +58,7 @@ export default async function CostAnalyticsDashboard({
                 />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1.5rem' }}>
+            <div className="dashboard-grid-2-1">
                 <div className="card" style={{ height: '400px', display: 'flex', flexDirection: 'column' }}>
                     <h2 className="card-title" style={{ marginBottom: '1.5rem' }}>Cost Breakdown by Project</h2>
                     <div style={{ flex: 1, minHeight: 0 }}>

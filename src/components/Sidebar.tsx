@@ -12,7 +12,9 @@ import {
     LayoutDashboard,
     HardHat,
     ChevronDown,
-    ChevronRight
+    ChevronRight,
+    Menu,
+    X
 } from "lucide-react";
 import styles from "./Sidebar.module.css";
 
@@ -30,6 +32,9 @@ function SidebarContent() {
     const searchParams = useSearchParams();
     const projectId = searchParams.get("projectId");
     const [isDashboardOpen, setIsDashboardOpen] = useState(true);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+    const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
     const isDashboardActive = pathname === "/" || pathname.startsWith("/dashboard");
 
@@ -39,8 +44,28 @@ function SidebarContent() {
     };
 
     return (
-        <div className={styles.sidebar}>
-            <div className={styles.logoContainer}>
+        <>
+            <div className={styles.mobileHeader}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <HardHat size={24} color="var(--accent)" />
+                    <span style={{ fontWeight: 'bold', fontSize: '1.2rem', letterSpacing: '0.5px' }}>BuildCore</span>
+                </div>
+                <button
+                    className={styles.menuButton}
+                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    aria-label="Toggle menu"
+                >
+                    {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                </button>
+            </div>
+
+            <div 
+                className={`${styles.backdrop} ${isMobileMenuOpen ? styles.open : ""}`} 
+                onClick={closeMobileMenu}
+            />
+
+            <div className={`${styles.sidebar} ${isMobileMenuOpen ? styles.open : ""}`}>
+                <div className={styles.logoContainer}>
                 <div className={styles.logoIcon}>
                     <HardHat size={28} />
                 </div>
@@ -73,22 +98,22 @@ function SidebarContent() {
                                     {isDashboardOpen && (
                                         <ul style={{ paddingLeft: "2.5rem", listStyle: "none", marginTop: "0.5rem", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                                             <li>
-                                                <Link href={getHref("/")} className={`${styles.navLink} ${pathname === "/" ? styles.active : ""}`} style={{ padding: "0.5rem", fontSize: "0.9rem" }}>
+                                                <Link href={getHref("/")} onClick={closeMobileMenu} className={`${styles.navLink} ${pathname === "/" ? styles.active : ""}`} style={{ padding: "0.5rem", fontSize: "0.9rem" }}>
                                                     Project Overview
                                                 </Link>
                                             </li>
                                             <li>
-                                                <Link href={getHref("/dashboard/cost")} className={`${styles.navLink} ${pathname === "/dashboard/cost" ? styles.active : ""}`} style={{ padding: "0.5rem", fontSize: "0.9rem" }}>
+                                                <Link href={getHref("/dashboard/cost")} onClick={closeMobileMenu} className={`${styles.navLink} ${pathname === "/dashboard/cost" ? styles.active : ""}`} style={{ padding: "0.5rem", fontSize: "0.9rem" }}>
                                                     Cost Analytics
                                                 </Link>
                                             </li>
                                             <li>
-                                                <Link href={getHref("/dashboard/workforce")} className={`${styles.navLink} ${pathname === "/dashboard/workforce" ? styles.active : ""}`} style={{ padding: "0.5rem", fontSize: "0.9rem" }}>
+                                                <Link href={getHref("/dashboard/workforce")} onClick={closeMobileMenu} className={`${styles.navLink} ${pathname === "/dashboard/workforce" ? styles.active : ""}`} style={{ padding: "0.5rem", fontSize: "0.9rem" }}>
                                                     Workforce Analytics
                                                 </Link>
                                             </li>
                                             <li>
-                                                <Link href={getHref("/dashboard/material")} className={`${styles.navLink} ${pathname === "/dashboard/material" ? styles.active : ""}`} style={{ padding: "0.5rem", fontSize: "0.9rem" }}>
+                                                <Link href={getHref("/dashboard/material")} onClick={closeMobileMenu} className={`${styles.navLink} ${pathname === "/dashboard/material" ? styles.active : ""}`} style={{ padding: "0.5rem", fontSize: "0.9rem" }}>
                                                     Material Analytics
                                                 </Link>
                                             </li>
@@ -103,6 +128,7 @@ function SidebarContent() {
                             <li key={item.name}>
                                 <Link
                                     href={item.href}
+                                    onClick={closeMobileMenu}
                                     className={`${styles.navLink} ${isActive ? styles.active : ""}`}
                                 >
                                     <Icon size={20} className={styles.navIcon} />
@@ -119,6 +145,7 @@ function SidebarContent() {
                 <p>&copy; {new Date().getFullYear()} BuildCore Inc.</p>
             </div>
         </div>
+        </>
     );
 }
 

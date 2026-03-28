@@ -15,9 +15,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body suppressHydrationWarning>
-        <div style={{ display: 'flex', minHeight: '100vh' }}>
+        <div className="app-layout">
           <Sidebar />
-          <main style={{ flex: 1, marginLeft: '280px', backgroundColor: 'var(--background)' }}>
+          <main className="main-content">
             {children}
           </main>
         </div>

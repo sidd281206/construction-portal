@@ -55,7 +55,7 @@ export default async function WorkforceAnalyticsDashboard({
                 />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
+            <div className="dashboard-grid">
                 <div className="card" style={{ height: '350px', display: 'flex', flexDirection: 'column' }}>
                     <h2 className="card-title" style={{ marginBottom: '1.5rem' }}>Employees per Project</h2>
                     <div style={{ flex: 1, minHeight: 0 }}>
