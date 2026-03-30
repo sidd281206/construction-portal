@@ -1,6 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
 import { Building2, Plus } from "lucide-react";
 import { addProject } from "../actions/projects";
+import { ProjectTable } from "@/components/tables/ProjectTable";
 
 export default async function ProjectsPage() {
     const supabase = await createClient();
@@ -9,7 +10,8 @@ export default async function ProjectsPage() {
     const { data: projects, error } = await supabase
         .from("project")
         .select("*")
-        .order("project_id", { ascending: false });
+        .order("project_id", { ascending: false })
+        .limit(500);
 
     if (error) {
         console.error("Error fetching projects:", error);
@@ -70,43 +72,8 @@ export default async function ProjectsPage() {
 
             <div className="card">
                 <h2 className="card-title">Project Records</h2>
-                <div className="table-container">
-                    <table className="data-table">
-                        <thead>
-                            <tr>
-                                <th>Project Name</th>
-                                <th>Location</th>
-                                <th>Start Date</th>
-                                <th>End Date</th>
-                                <th>Budget</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {projects && projects.length > 0 ? (
-                                projects.map((project) => (
-                                    <tr key={project.project_id}>
-                                        <td style={{ fontWeight: 500, color: "var(--primary)" }}>{project.project_name}</td>
-                                        <td>{project.location}</td>
-                                        <td>{project.start_date ? new Date(project.start_date).toLocaleDateString() : 'N/A'}</td>
-                                        <td>{project.end_date ? new Date(project.end_date).toLocaleDateString() : 'N/A'}</td>
-                                        <td>₹{Number(project.budget).toLocaleString('en-IN')}</td>
-                                        <td>
-                                            <span className={`status-badge status-${project.status.toLowerCase()}`}>
-                                                {project.status}
-                                            </span>
-                                        </td>
-                                    </tr>
-                                ))
-                            ) : (
-                                <tr>
-                                    <td colSpan={6} style={{ textAlign: "center", padding: "2rem", color: "#64748b" }}>
-                                        No projects found. Add a project to see it listed here.
-                                    </td>
-                                </tr>
-                            )}
-                        </tbody>
-                    </table>
+                <div className="table-container" style={{ padding: "1rem" }}>
+                    <ProjectTable projects={projects || []} />
                 </div>
             </div>
         </div>

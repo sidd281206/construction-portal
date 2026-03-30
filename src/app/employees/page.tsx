@@ -1,6 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
 import { Users, Plus } from "lucide-react";
 import { addEmployee } from "../actions/employees";
+import { EmployeeTable } from "@/components/tables/EmployeeTable";
 
 export default async function EmployeesPage() {
     const supabase = await createClient();
@@ -9,7 +10,8 @@ export default async function EmployeesPage() {
     const { data: employees, error } = await supabase
         .from("employee")
         .select("*")
-        .order("employee_id", { ascending: false });
+        .order("employee_id", { ascending: false })
+        .limit(500);
 
     if (error) {
         console.error("Error fetching employees:", error);
@@ -55,47 +57,8 @@ export default async function EmployeesPage() {
 
             <div className="card">
                 <h2 className="card-title">Employee Directory</h2>
-                <div className="table-container">
-                    <table className="data-table">
-                        <thead>
-                            <tr>
-                                <th>Employee Name</th>
-                                <th>Role</th>
-                                <th>Hourly Rate</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {employees && employees.length > 0 ? (
-                                employees.map((employee) => (
-                                    <tr key={employee.employee_id}>
-                                        <td style={{ fontWeight: 500, color: "var(--primary)" }}>{employee.name}</td>
-                                        <td>
-                                            <span style={{
-                                                display: "inline-flex",
-                                                alignItems: "center",
-                                                padding: "0.25rem 0.75rem",
-                                                backgroundColor: "#f1f5f9",
-                                                border: "1px solid #e2e8f0",
-                                                borderRadius: "0.25rem",
-                                                fontSize: "0.75rem",
-                                                fontWeight: 600,
-                                                color: "#475569"
-                                            }}>
-                                                {employee.role}
-                                            </span>
-                                        </td>
-                                        <td>₹{Number(employee.hourly_rate).toLocaleString('en-IN', { minimumFractionDigits: 2 })}/hr</td>
-                                    </tr>
-                                ))
-                            ) : (
-                                <tr>
-                                    <td colSpan={3} style={{ textAlign: "center", padding: "2rem", color: "#64748b" }}>
-                                        No employees found. Add an employee to see them listed here.
-                                    </td>
-                                </tr>
-                            )}
-                        </tbody>
-                    </table>
+                <div className="table-container" style={{ padding: "1rem" }}>
+                    <EmployeeTable employees={employees || []} />
                 </div>
             </div>
         </div>

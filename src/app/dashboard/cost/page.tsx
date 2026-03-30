@@ -1,5 +1,5 @@
 import { KPICard } from "@/components/KPICard";
-import { StackedBarChart, SimplePieChart } from "@/components/charts/Charts";
+import { StackedBarChart, SimplePieChart, DonutChart } from "@/components/charts/Charts";
 import { getAnalyticsData } from "@/utils/analytics";
 import { ReceiptIndianRupee, Pickaxe, Hammer, TrendingUp } from "lucide-react";
 
@@ -12,7 +12,13 @@ export default async function CostAnalyticsDashboard({
     const projectId = params?.projectId as string | undefined;
 
     const data = await getAnalyticsData(projectId);
-    const { overall, projectStats } = data;
+    const { overall, projectStats, expenseTypes } = data;
+    
+    // Formatting data for Donut Chart
+    const donutChartData = Object.entries(expenseTypes).map(([key, val]) => ({
+        name: key,
+        value: val
+    }));
 
     // Formatting chart data
     const barChartData = projectStats.map(p => ({
@@ -60,7 +66,7 @@ export default async function CostAnalyticsDashboard({
 
             <div className="dashboard-grid-2-1">
                 <div className="card" style={{ height: '400px', display: 'flex', flexDirection: 'column' }}>
-                    <h2 className="card-title" style={{ marginBottom: '1.5rem' }}>Cost Breakdown by Project</h2>
+                    <h2 className="card-title" style={{ marginBottom: '1.5rem' }}>{!projectId ? "Cost Breakdown by Project" : "Cost Breakdown"}</h2>
                     <div style={{ flex: 1, minHeight: 0 }}>
                         <StackedBarChart
                             data={barChartData}
@@ -72,13 +78,22 @@ export default async function CostAnalyticsDashboard({
                 </div>
 
                 <div className="card" style={{ height: '400px', display: 'flex', flexDirection: 'column' }}>
-                    <h2 className="card-title" style={{ marginBottom: '1.5rem' }}>Cost Distribution</h2>
+                    <h2 className="card-title" style={{ marginBottom: '1.5rem' }}>{!projectId ? "Expense Types Distribution" : "Cost Distribution"}</h2>
                     <div style={{ flex: 1, minHeight: 0 }}>
-                        <SimplePieChart
-                            data={pieChartData}
-                            nameKey="name"
-                            dataKey="value"
-                        />
+                        {!projectId ? (
+                            <DonutChart
+                                data={donutChartData}
+                                nameKey="name"
+                                dataKey="value"
+                                centerLabel="Expenses"
+                            />
+                        ) : (
+                            <SimplePieChart
+                                data={pieChartData}
+                                nameKey="name"
+                                dataKey="value"
+                            />
+                        )}
                     </div>
                 </div>
             </div>

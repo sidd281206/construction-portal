@@ -1,6 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
 import { ReceiptIndianRupee, Plus } from "lucide-react";
 import { addExpense } from "../actions/expenses";
+import { ExpenseTable } from "@/components/tables/ExpenseTable";
 
 export default async function ExpensesPage() {
     const supabase = await createClient();
@@ -17,7 +18,7 @@ export default async function ExpensesPage() {
         project ( project_name )
       `)
             .order("expense_date", { ascending: false })
-            .limit(50)
+            .limit(500)
     ]);
 
     return (
@@ -80,53 +81,8 @@ export default async function ExpensesPage() {
 
             <div className="card">
                 <h2 className="card-title">Recent Expenses</h2>
-                <div className="table-container">
-                    <table className="data-table">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Project</th>
-                                <th>Expense Type</th>
-                                <th>Amount</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {expenses && expenses.length > 0 ? (
-                                expenses.map((expense: any) => (
-                                    <tr key={expense.expense_id}>
-                                        <td style={{ fontWeight: 500, color: "var(--primary)" }}>
-                                            {new Date(expense.expense_date).toLocaleDateString()}
-                                        </td>
-                                        <td>{expense.project?.project_name}</td>
-                                        <td>
-                                            <span style={{
-                                                display: "inline-flex",
-                                                alignItems: "center",
-                                                padding: "0.25rem 0.75rem",
-                                                backgroundColor: "#fff7ed",
-                                                border: "1px solid #ffedd5",
-                                                borderRadius: "0.25rem",
-                                                fontSize: "0.75rem",
-                                                fontWeight: 600,
-                                                color: "#ea580c"
-                                            }}>
-                                                {expense.expense_type}
-                                            </span>
-                                        </td>
-                                        <td style={{ fontWeight: 600, color: '#ef4444' }}>
-                                            ₹{Number(expense.amount).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                        </td>
-                                    </tr>
-                                ))
-                            ) : (
-                                <tr>
-                                    <td colSpan={4} style={{ textAlign: "center", padding: "2rem", color: "#64748b" }}>
-                                        No expenses found. Add an expense to see it listed here.
-                                    </td>
-                                </tr>
-                            )}
-                        </tbody>
-                    </table>
+                <div className="table-container" style={{ padding: "1rem" }}>
+                    <ExpenseTable expenses={expenses || []} projects={projects || []} />
                 </div>
             </div>
         </div>

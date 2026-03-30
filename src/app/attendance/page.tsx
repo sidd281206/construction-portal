@@ -1,6 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
 import { CalendarClock, Plus } from "lucide-react";
 import { recordAttendance } from "../actions/attendance";
+import { AttendanceTable } from "@/components/tables/AttendanceTable";
 
 export default async function AttendancePage() {
     const supabase = await createClient();
@@ -18,7 +19,7 @@ export default async function AttendancePage() {
         employee ( name, role )
       `)
             .order("date", { ascending: false })
-            .limit(50)
+            .limit(500)
     ]);
 
     return (
@@ -79,51 +80,8 @@ export default async function AttendancePage() {
 
             <div className="card">
                 <h2 className="card-title">Recent Attendance Records</h2>
-                <div className="table-container">
-                    <table className="data-table">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Employee Name</th>
-                                <th>Project</th>
-                                <th>Hours Worked</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {attendance && attendance.length > 0 ? (
-                                attendance.map((record: any) => (
-                                    <tr key={record.attendance_id}>
-                                        <td style={{ fontWeight: 500, color: "var(--primary)" }}>
-                                            {new Date(record.date).toLocaleDateString()}
-                                        </td>
-                                        <td>
-                                            <div>
-                                                <span style={{ fontWeight: 500 }}>{record.employee?.name}</span>
-                                                <span style={{ display: 'block', fontSize: '0.75rem', color: '#64748b' }}>
-                                                    {record.employee?.role}
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td>{record.project?.project_name}</td>
-                                        <td>
-                                            <span style={{
-                                                fontWeight: 600,
-                                                color: record.hours_worked >= 8 ? '#10b981' : '#f59e0b'
-                                            }}>
-                                                {record.hours_worked} hrs
-                                            </span>
-                                        </td>
-                                    </tr>
-                                ))
-                            ) : (
-                                <tr>
-                                    <td colSpan={4} style={{ textAlign: "center", padding: "2rem", color: "#64748b" }}>
-                                        No attendance records found. Add a record to see it listed here.
-                                    </td>
-                                </tr>
-                            )}
-                        </tbody>
-                    </table>
+                <div className="table-container" style={{ padding: "1rem" }}>
+                    <AttendanceTable attendance={attendance || []} projects={projects || []} employees={employees || []} />
                 </div>
             </div>
         </div>

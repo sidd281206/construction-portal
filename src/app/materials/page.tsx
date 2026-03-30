@@ -1,6 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
 import { Package, Plus, ClipboardList } from "lucide-react";
 import { addMaterial, recordMaterialUsage } from "../actions/materials";
+import { MaterialTable } from "@/components/tables/MaterialTable";
 
 export default async function MaterialsPage() {
     const supabase = await createClient();
@@ -22,7 +23,7 @@ export default async function MaterialsPage() {
         material ( material_name, unit_cost )
       `)
             .order("usage_date", { ascending: false })
-            .limit(50)
+            .limit(500)
     ]);
 
     return (
@@ -106,46 +107,8 @@ export default async function MaterialsPage() {
 
             <div className="card">
                 <h2 className="card-title">Material Usage Log</h2>
-                <div className="table-container">
-                    <table className="data-table">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Project</th>
-                                <th>Material Name</th>
-                                <th>Quantity</th>
-                                <th>Total Cost</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {usageLogs && usageLogs.length > 0 ? (
-                                usageLogs.map((log: any) => {
-                                    const unitCost = log.material?.unit_cost || 0;
-                                    const totalCost = unitCost * log.quantity_used;
-
-                                    return (
-                                        <tr key={log.usage_id}>
-                                            <td style={{ fontWeight: 500, color: "var(--primary)" }}>
-                                                {new Date(log.usage_date).toLocaleDateString()}
-                                            </td>
-                                            <td>{log.project?.project_name}</td>
-                                            <td>{log.material?.material_name}</td>
-                                            <td>{log.quantity_used} units</td>
-                                            <td style={{ fontWeight: 600, color: '#ef4444' }}>
-                                                ₹{totalCost.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                            </td>
-                                        </tr>
-                                    )
-                                })
-                            ) : (
-                                <tr>
-                                    <td colSpan={5} style={{ textAlign: "center", padding: "2rem", color: "#64748b" }}>
-                                        No material usage logs found. Record a usage event to see it listed here.
-                                    </td>
-                                </tr>
-                            )}
-                        </tbody>
-                    </table>
+                <div className="table-container" style={{ padding: "1rem" }}>
+                    <MaterialTable usageLogs={usageLogs || []} projects={projects || []} materials={materials || []} />
                 </div>
             </div>
         </div>

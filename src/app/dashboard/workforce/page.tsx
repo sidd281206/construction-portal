@@ -1,5 +1,5 @@
 import { KPICard } from "@/components/KPICard";
-import { SimpleBarChart } from "@/components/charts/Charts";
+import { SimpleBarChart, ComposedBarLineChart } from "@/components/charts/Charts";
 import { getAnalyticsData } from "@/utils/analytics";
 import { Users, Clock, Activity, HardHat } from "lucide-react";
 
@@ -24,6 +24,13 @@ export default async function WorkforceAnalyticsDashboard({
     const projectWorkforce = projectStats.map(p => ({
         name: p.name,
         "Workers Assigned": p.employeeCount
+    }));
+
+    // Data for Composed Chart
+    const composedWorkforceData = projectStats.map(p => ({
+        name: p.name,
+        "Workers Assigned": p.employeeCount,
+        "Total Hours": p.hours
     }));
 
     return (
@@ -55,31 +62,46 @@ export default async function WorkforceAnalyticsDashboard({
                 />
             </div>
 
-            <div className="dashboard-grid">
-                <div className="card" style={{ height: '350px', display: 'flex', flexDirection: 'column' }}>
-                    <h2 className="card-title" style={{ marginBottom: '1.5rem' }}>Employees per Project</h2>
+            {!projectId ? (
+                <div className="card" style={{ height: '400px', display: 'flex', flexDirection: 'column', marginBottom: '2rem' }}>
+                    <h2 className="card-title" style={{ marginBottom: '1.5rem' }}>Workforce Allocation vs Hours Logged (per Project)</h2>
                     <div style={{ flex: 1, minHeight: 0 }}>
-                        <SimpleBarChart
-                            data={projectWorkforce}
+                        <ComposedBarLineChart
+                            data={composedWorkforceData}
                             xKey="name"
-                            yKeys={["Workers Assigned"]}
-                            colors={['#eab308']}
+                            barKeys={["Total Hours"]}
+                            lineKeys={["Workers Assigned"]}
+                            colors={['#0ea5e9', '#eab308']}
                         />
                     </div>
                 </div>
+            ) : (
+                <div className="dashboard-grid" style={{ marginBottom: '2rem' }}>
+                    <div className="card" style={{ height: '350px', display: 'flex', flexDirection: 'column' }}>
+                        <h2 className="card-title" style={{ marginBottom: '1.5rem' }}>Employees per Project</h2>
+                        <div style={{ flex: 1, minHeight: 0 }}>
+                            <SimpleBarChart
+                                data={projectWorkforce}
+                                xKey="name"
+                                yKeys={["Workers Assigned"]}
+                                colors={['#eab308']}
+                            />
+                        </div>
+                    </div>
 
-                <div className="card" style={{ height: '350px', display: 'flex', flexDirection: 'column' }}>
-                    <h2 className="card-title" style={{ marginBottom: '1.5rem' }}>Top Employees by Hours (Productivity)</h2>
-                    <div style={{ flex: 1, minHeight: 0 }}>
-                        <SimpleBarChart
-                            data={topEmployees}
-                            xKey="name"
-                            yKeys={["Total Hours"]}
-                            colors={['#0ea5e9']}
-                        />
+                    <div className="card" style={{ height: '350px', display: 'flex', flexDirection: 'column' }}>
+                        <h2 className="card-title" style={{ marginBottom: '1.5rem' }}>Top Employees by Hours (Productivity)</h2>
+                        <div style={{ flex: 1, minHeight: 0 }}>
+                            <SimpleBarChart
+                                data={topEmployees}
+                                xKey="name"
+                                yKeys={["Total Hours"]}
+                                colors={['#0ea5e9']}
+                            />
+                        </div>
                     </div>
                 </div>
-            </div>
+            )}
 
             <div className="card">
                 <h2 className="card-title">Detailed Productivity Table</h2>
