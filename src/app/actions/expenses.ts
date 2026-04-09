@@ -22,7 +22,7 @@ export async function addExpense(formData: FormData) {
         throw new Error("Failed to add expense");
     }
 
-    revalidatePath("/expenses");
+    revalidatePath("/", "layout");
 }
 
 export async function updateExpense(formData: FormData) {
@@ -44,7 +44,7 @@ export async function updateExpense(formData: FormData) {
         throw new Error("Failed to update expense");
     }
 
-    revalidatePath("/expenses");
+    revalidatePath("/", "layout");
 }
 
 export async function deleteExpense(expense_id: number) {
@@ -60,5 +60,5 @@ export async function deleteExpense(expense_id: number) {
         throw new Error("Failed to delete expense");
     }
 
-    revalidatePath("/expenses");
+    revalidatePath("/", "layout");
 }

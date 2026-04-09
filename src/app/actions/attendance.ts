@@ -22,7 +22,7 @@ export async function recordAttendance(formData: FormData) {
         throw new Error("Failed to record attendance");
     }
 
-    revalidatePath("/attendance");
+    revalidatePath("/", "layout");
 }
 
 export async function updateAttendance(formData: FormData) {
@@ -37,14 +37,14 @@ export async function updateAttendance(formData: FormData) {
     const { error } = await supabase
         .from("attendance")
         .update({ project_id, employee_id, date, hours_worked })
-        .eq("record_id", record_id);
+        .eq("attendance_id", record_id);
 
     if (error) {
         console.error("Error updating attendance:", error);
         throw new Error("Failed to update attendance");
     }
 
-    revalidatePath("/attendance");
+    revalidatePath("/", "layout");
 }
 
 export async function deleteAttendance(record_id: number) {
@@ -53,12 +53,12 @@ export async function deleteAttendance(record_id: number) {
     const { error } = await supabase
         .from("attendance")
         .delete()
-        .eq("record_id", record_id);
+        .eq("attendance_id", record_id);
 
     if (error) {
         console.error("Error deleting attendance:", error);
         throw new Error("Failed to delete attendance");
     }
 
-    revalidatePath("/attendance");
+    revalidatePath("/", "layout");
 }

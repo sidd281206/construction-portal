@@ -1,9 +1,29 @@
 import { createClient } from "./supabase/server";
 
+async function fetchAll(supabase: any, table: string, orderCol?: string) {
+    let allData: any[] = [];
+    let from = 0;
+    const step = 1000;
+    while (true) {
+        let query = supabase.from(table).select('*').range(from, from + step - 1);
+        if (orderCol) query = query.order(orderCol);
+        const { data, error } = await query;
+        if (error) {
+            console.error(`Error fetching ${table}:`, error);
+            break;
+        }
+        if (!data || data.length === 0) break;
+        allData = allData.concat(data);
+        if (data.length < step) break;
+        from += step;
+    }
+    return { data: allData };
+}
+
 export async function getAnalyticsData(projectId?: string | null) {
     const supabase = await createClient();
 
-    // Fetch all core tables concurrently
+    // Fetch all core tables concurrently, bypassing the 1000-row PostgREST limit
     const [
         { data: allProjects },
         { data: employees },
@@ -12,12 +32,12 @@ export async function getAnalyticsData(projectId?: string | null) {
         { data: materialUsage },
         { data: expenses }
     ] = await Promise.all([
-        supabase.from('project').select('*').order('project_name'),
-        supabase.from('employee').select('*'),
-        supabase.from('attendance').select('*'),
-        supabase.from('material').select('*'),
-        supabase.from('material_usage').select('*'),
-        supabase.from('expenses').select('*')
+        fetchAll(supabase, 'project', 'project_name'),
+        fetchAll(supabase, 'employee'),
+        fetchAll(supabase, 'attendance'),
+        fetchAll(supabase, 'material'),
+        fetchAll(supabase, 'material_usage'),
+        fetchAll(supabase, 'expenses')
     ]);
 
     const globalProjects = allProjects || [];

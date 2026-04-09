@@ -13,6 +13,7 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
             data={employees || []}
             searchKeys={["name", "role"]}
             sortOptions={[
+                { label: "Recently Added", field: "employee_id" },
                 { label: "Name", field: "name" },
                 { label: "Hourly Rate", field: "hourly_rate" }
             ]}
@@ -47,7 +48,7 @@ export function EmployeeTable({ employees }: EmployeeTableProps) {
                                             {employee.role}
                                         </span>
                                     </td>
-                                    <td>₹{Number(employee.hourly_rate).toLocaleString('en-IN', { minimumFractionDigits: 2 })}/hr</td>
+                                    <td suppressHydrationWarning>₹{Number(employee.hourly_rate).toLocaleString('en-IN', { minimumFractionDigits: 2 })}/hr</td>
                                     <td>
                                         <EmployeeActions employee={employee} />
                                     </td>

@@ -39,13 +39,13 @@ export function MaterialTable({ usageLogs, projects, materials }: MaterialTableP
 
                                 return (
                                     <tr key={log.usage_id}>
-                                        <td style={{ fontWeight: 500, color: "var(--primary)" }}>
+                                        <td suppressHydrationWarning style={{ fontWeight: 500, color: "var(--primary)" }}>
                                             {new Date(log.usage_date).toLocaleDateString()}
                                         </td>
                                         <td>{log.project?.project_name}</td>
                                         <td>{log.material?.material_name}</td>
                                         <td>{log.quantity_used} units</td>
-                                        <td style={{ fontWeight: 600, color: '#ef4444' }}>
+                                        <td suppressHydrationWarning style={{ fontWeight: 600, color: '#ef4444' }}>
                                             ₹{totalCost.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                         </td>
                                         <td>

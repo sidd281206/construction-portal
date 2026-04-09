@@ -24,7 +24,7 @@ export async function addProject(formData: FormData) {
         throw new Error("Failed to add project");
     }
 
-    revalidatePath("/projects");
+    revalidatePath("/", "layout");
 }
 
 export async function updateProject(formData: FormData) {
@@ -48,11 +48,16 @@ export async function updateProject(formData: FormData) {
         throw new Error("Failed to update project");
     }
 
-    revalidatePath("/projects");
+    revalidatePath("/", "layout");
 }
 
 export async function deleteProject(project_id: number) {
     const supabase = await createClient();
+
+    // Manually cascade delete dependent records to prevent foreign key constraint violations
+    await supabase.from("attendance").delete().eq("project_id", project_id);
+    await supabase.from("material_usage").delete().eq("project_id", project_id);
+    await supabase.from("expenses").delete().eq("project_id", project_id);
 
     const { error } = await supabase
         .from("project")
@@ -64,5 +69,5 @@ export async function deleteProject(project_id: number) {
         throw new Error("Failed to delete project");
     }
 
-    revalidatePath("/projects");
+    revalidatePath("/", "layout");
 }

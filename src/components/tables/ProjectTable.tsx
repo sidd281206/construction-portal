@@ -13,6 +13,7 @@ export function ProjectTable({ projects }: ProjectTableProps) {
             data={projects || []}
             searchKeys={["project_name", "location", "status"]}
             sortOptions={[
+                { label: "Recently Added", field: "project_id" },
                 { label: "Project Name", field: "project_name" },
                 { label: "Start Date", field: "start_date" },
                 { label: "Budget", field: "budget" }
@@ -37,9 +38,9 @@ export function ProjectTable({ projects }: ProjectTableProps) {
                                 <tr key={project.project_id}>
                                     <td style={{ fontWeight: 500, color: "var(--primary)" }}>{project.project_name}</td>
                                     <td>{project.location}</td>
-                                    <td>{project.start_date ? new Date(project.start_date).toLocaleDateString() : 'N/A'}</td>
-                                    <td>{project.end_date ? new Date(project.end_date).toLocaleDateString() : 'N/A'}</td>
-                                    <td>₹{Number(project.budget).toLocaleString('en-IN')}</td>
+                                    <td suppressHydrationWarning>{project.start_date ? new Date(project.start_date).toLocaleDateString() : 'N/A'}</td>
+                                    <td suppressHydrationWarning>{project.end_date ? new Date(project.end_date).toLocaleDateString() : 'N/A'}</td>
+                                    <td suppressHydrationWarning>₹{Number(project.budget).toLocaleString('en-IN')}</td>
                                     <td>
                                         <span className={`status-badge status-${project.status?.toLowerCase()}`}>
                                             {project.status}

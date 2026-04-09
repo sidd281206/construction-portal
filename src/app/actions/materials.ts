@@ -20,7 +20,7 @@ export async function addMaterial(formData: FormData) {
         throw new Error("Failed to add material catalog item");
     }
 
-    revalidatePath("/materials");
+    revalidatePath("/", "layout");
 }
 
 export async function recordMaterialUsage(formData: FormData) {
@@ -42,7 +42,7 @@ export async function recordMaterialUsage(formData: FormData) {
         throw new Error("Failed to record material usage");
     }
 
-    revalidatePath("/materials");
+    revalidatePath("/", "layout");
 }
 
 export async function updateMaterialUsage(formData: FormData) {
@@ -64,7 +64,7 @@ export async function updateMaterialUsage(formData: FormData) {
         throw new Error("Failed to update material usage");
     }
 
-    revalidatePath("/materials");
+    revalidatePath("/", "layout");
 }
 
 export async function deleteMaterialUsage(usage_id: number) {
@@ -80,5 +80,5 @@ export async function deleteMaterialUsage(usage_id: number) {
         throw new Error("Failed to delete material usage");
     }
 
-    revalidatePath("/materials");
+    revalidatePath("/", "layout");
 }

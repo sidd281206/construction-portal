@@ -34,7 +34,7 @@ export function AttendanceTable({ attendance, projects, employees }: AttendanceT
                         {filteredAttendance && filteredAttendance.length > 0 ? (
                             filteredAttendance.map((record: any) => (
                                 <tr key={record.attendance_id}>
-                                    <td style={{ fontWeight: 500, color: "var(--primary)" }}>
+                                    <td suppressHydrationWarning style={{ fontWeight: 500, color: "var(--primary)" }}>
                                         {new Date(record.date).toLocaleDateString()}
                                     </td>
                                     <td>

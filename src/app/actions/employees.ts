@@ -21,7 +21,7 @@ export async function addEmployee(formData: FormData) {
         throw new Error("Failed to add employee");
     }
 
-    revalidatePath("/employees");
+    revalidatePath("/", "layout");
 }
 
 export async function updateEmployee(formData: FormData) {
@@ -42,11 +42,14 @@ export async function updateEmployee(formData: FormData) {
         throw new Error("Failed to update employee");
     }
 
-    revalidatePath("/employees");
+    revalidatePath("/", "layout");
 }
 
 export async function deleteEmployee(employee_id: number) {
     const supabase = await createClient();
+
+    // Manually cascade delete dependent records to prevent foreign key constraint violations
+    await supabase.from("attendance").delete().eq("employee_id", employee_id);
 
     const { error } = await supabase
         .from("employee")
@@ -58,5 +61,5 @@ export async function deleteEmployee(employee_id: number) {
         throw new Error("Failed to delete employee");
     }
 
-    revalidatePath("/employees");
+    revalidatePath("/", "layout");
 }

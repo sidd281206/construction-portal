@@ -33,7 +33,7 @@ export function ExpenseTable({ expenses, projects }: ExpenseTableProps) {
                         {filteredExpenses && filteredExpenses.length > 0 ? (
                             filteredExpenses.map((expense: any) => (
                                 <tr key={expense.expense_id}>
-                                    <td style={{ fontWeight: 500, color: "var(--primary)" }}>
+                                    <td suppressHydrationWarning style={{ fontWeight: 500, color: "var(--primary)" }}>
                                         {new Date(expense.expense_date).toLocaleDateString()}
                                     </td>
                                     <td>{expense.project?.project_name}</td>
@@ -52,7 +52,7 @@ export function ExpenseTable({ expenses, projects }: ExpenseTableProps) {
                                             {expense.expense_type}
                                         </span>
                                     </td>
-                                    <td style={{ fontWeight: 600, color: '#ef4444' }}>
+                                    <td suppressHydrationWarning style={{ fontWeight: 600, color: '#ef4444' }}>
                                         ₹{Number(expense.amount).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                     </td>
                                     <td>

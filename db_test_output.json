@@ -1,0 +1,32 @@
+[
+  {
+    "employee_id": 209,
+    "name": "Labor Test 2",
+    "role": "Laborer",
+    "hourly_rate": 50
+  },
+  {
+    "employee_id": 207,
+    "name": "Sameer ",
+    "role": "Engineer",
+    "hourly_rate": 90
+  },
+  {
+    "employee_id": 205,
+    "name": "Darshan Palkar",
+    "role": "Laborer",
+    "hourly_rate": 100
+  },
+  {
+    "employee_id": 203,
+    "name": "Darshan Palkar",
+    "role": "Laborer",
+    "hourly_rate": 5
+  },
+  {
+    "employee_id": 202,
+    "name": "Rohan Mehta 200",
+    "role": "Engineer",
+    "hourly_rate": 748
+  }
+]
